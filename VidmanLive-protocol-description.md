@@ -29,13 +29,15 @@ Chart of communication in single TCP-session is following:
 |  |  |  |
 |  |  |  |
 |  |  |  |
+
 #### Body
 | Name | Number of bytes | Description |
 |------|-----------------|-------------|
 |  |  |  |
 |  |  |  |
 |  |  |  |
-#### Bash command for testing
+
+### Bash command for testing
 
 ```
 (cat header; sleep 5; cat body) | nc vidman-eu-central-1.periscope.tv 80
