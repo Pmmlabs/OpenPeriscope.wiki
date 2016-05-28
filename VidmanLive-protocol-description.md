@@ -19,9 +19,16 @@ Chart of communication in single TCP-session is following:
 #### Header
 | Name | Number of bytes | Description |
 |------|-----------------|-------------|
-|  |  |  |
-|  |  |  |
-|  |  |  |
+|  | 41 |  |
+|  | 1 | AMF_DATA_TYPE_STRING = 0x02 |
+|  | 2 | Integer A, length of next string |
+| Stream name | A+1 | `stream_name` field of `createBroadcast` request, but `0xC3` is inserted at 101 position |
+|  | 1 | AMF_DATA_TYPE_STRING = 0x02 |
+|  | 2 | Integer, length of next string |
+|  | 4 | "live" |
+|  | 1 | AMF_DATA_TYPE_STRING = 0x02 |
+|  | 2 | Integer B, length of next string |
+|  | B+2 | `credential` field of `createBroadcast` request, but `C3` is inserted at 242 and 114 position |
 
 #### Server response
 | Name | Number of bytes | Description |
