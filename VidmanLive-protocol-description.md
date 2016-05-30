@@ -110,6 +110,7 @@ Contains object in [AMF format](http://download.macromedia.com/pub/labs/amf/amf0
 
 #### Body
 Contains the sequence of packets, which is the following structure:
+
 | Name | Number of bytes | Description |
 |------|-----------------|-------------|
 |  |  |  |
