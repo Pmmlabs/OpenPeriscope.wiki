@@ -13,7 +13,7 @@ Chart of communication in single TCP-session is following:
 
 1. Client sends header to server
 1. Server sends response to client
-1. (optional) Client sends empty packets (filled with 0x2D bytes) until user clicks "Start broadcast" button
+1. (optional) Client sends empty packets (payload filled with `0x2D` bytes) until user clicks "Start broadcast" button
 1. Client sends body (video) to server
 
 #### Header
@@ -32,7 +32,7 @@ Contains object in [AMF format](http://download.macromedia.com/pub/labs/amf/amf0
   //stream_name field of createBroadcast request, but 0xC3 is inserted at 101 position
   "live",
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsInZlcnNpb24iOiIyIn0.eyJBbGxvd2VkUHJvdG9jb2xzIjpbInJ0bXAiLCJydG1wcyJdLCJCcm9hZ�GNhc3RJZCI6IjF6cUpWa0Rkd2JYeEIiLCJHcmFudFR5cGUiOiJ3cml0ZSIsIkdyYW50ZWRBdCI6MTQ2MzgyOTY0NywiR3JhbnRlZFRvIjoiMW9OUWx4V3lvQVF3UiIsI�mV4cCI6MTQ2MzkxNjA0N30.crSw6MPUQDycr880a1X5NVHwQK1dS36wps_D54x7twE",
-  //  credential field of createBroadcast request, but C3 is inserted at 242 and 114 position
+  //  credential field of createBroadcast request, but 0xC3 is inserted at 242 and 114 position
   null,
   // 00 00 00 00 03 9F
   { // tag type META (0x12)
@@ -113,9 +113,24 @@ Contains the sequence of packets, which is the following structure:
 
 | Name | Number of bytes | Description |
 |------|-----------------|-------------|
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Packet header | 1, 4 or 8, or 63, or 66  | ? |
+| Constant 1    | 8 | `AF 01 01 40 22 80 A3 7D` |
+| Settings      | 1 | Bitwise flags, see below |
+| Constant 2    | 1 | `85` |
+| Payload       | 181 or 182 | Size depends on "long/short packet" flag in "settings" byte |
+| End of packet | 1 | `2F` |
+Settings
+
+| Number of bits | 8-bit BE mask | Description |
+|----------------|----------------|-------------|
+| 1 | 0x80 | 0 |
+| 1 | 0x40 | 1 |
+| 1 | 0x20 | 0 |
+| 1 | 0x10 | Long packet (182 bytes payload) |
+| 1 | 0x8 | Short packet (181 bytes payload) |
+| 1 | 0x4 | 0 |
+| 1 | 0x2 | 0 |
+| 1 | 0x1 | 0 |
 
 ### Bash command for testing
 
