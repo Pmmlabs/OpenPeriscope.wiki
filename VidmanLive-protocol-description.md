@@ -6,7 +6,8 @@ Port: 80
 #### Traffic dump
 
 On create broadcast: [pcapng (Wireshark)](https://github.com/Pmmlabs/OpenPeriscope/files/287727/periscope_create.pcapng.zip) | [Raw data](https://github.com/Pmmlabs/OpenPeriscope/files/287730/create.zip)<br>
-On start streaming: [pcapng (Wireshark)](https://github.com/Pmmlabs/OpenPeriscope/files/287728/periscope_streamvideo.pcapng.zip) | [Raw data](https://github.com/Pmmlabs/OpenPeriscope/files/287729/streamvideo.zip)
+On start streaming: [pcapng (Wireshark)](https://github.com/Pmmlabs/OpenPeriscope/files/287728/periscope_streamvideo.pcapng.zip) | [Raw data](https://github.com/Pmmlabs/OpenPeriscope/files/287729/streamvideo.zip)<br>
+TS video from Periscope for viewers: [TS (rename it from .png)](https://cloud.githubusercontent.com/assets/2682026/15703915/979236e0-27f0-11e6-8582-96ea7cb30f51.png)
 
 ### The protocol
 Chart of communication in single TCP-session is following:
